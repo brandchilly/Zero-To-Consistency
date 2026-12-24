@@ -19,7 +19,7 @@ export default function LegalPage({ doc }) {
           {section.blocks.map((block, j) => <Block key={j} block={block} />)}
         </section>
       ))}
-      <a className="text-link" href="/">Back to home</a>
+      <a className="text-link" href={import.meta.env.BASE_URL}>Back to home</a>
     </main>
   )
 }

@@ -5,6 +5,9 @@ import LegalPage from './LegalPage.jsx'
 import * as legal from './legal.js'
 import { blockers, call, disclaimerPoints, ebook, email, privacyPoints, sebiDisclaimer } from './content.js'
 
+// Where the site is hosted: / locally or on its own domain, /Zero-To-Consistency/ on github.io.
+const base = import.meta.env.BASE_URL
+
 const Arrow = () => (
   <svg className="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l15 15M19 7v12H7" /></svg>
 )
@@ -81,14 +84,14 @@ function Home() {
 
       <section className="policies wrap" id="policies">
         <h2 data-reveal>Know this <mark>first.</mark></h2>
-        <PolicyCards className="dark" title="Disclaimer" points={disclaimerPoints} href="/disclaimer" link="Read the full disclaimer" />
-        <PolicyCards className="cream" title="Privacy" points={privacyPoints} href="/privacy" link="Read the full privacy policy" />
+        <PolicyCards className="dark" title="Disclaimer" points={disclaimerPoints} href={base + 'disclaimer'} link="Read the full disclaimer" />
+        <PolicyCards className="cream" title="Privacy" points={privacyPoints} href={base + 'privacy'} link="Read the full privacy policy" />
       </section>
 
       <section className="ebook cream" id="ebook">
         <div className="wrap ebook-grid">
           <div className="cover" data-reveal>
-            <img src="/ebook-cover.webp" width="900" height="1600" loading="lazy" alt="Ebook cover: Identify the Weakest Link in Your Trading System, by Dr. Divyang Patel" />
+            <img src={base + 'ebook-cover.webp'} width="900" height="1600" loading="lazy" alt="Ebook cover: Identify the Weakest Link in Your Trading System, by Dr. Divyang Patel" />
           </div>
           <div>
             <h2 data-reveal>Start with the <mark>ebook.</mark></h2>
@@ -101,7 +104,7 @@ function Home() {
               ))}
             </ul>
             <div className="download" data-reveal>
-              <Button href={ebook.url} download>Download the ebook</Button>
+              <Button href={base + ebook.file} download>Download the ebook</Button>
               <p>{ebook.details}</p>
             </div>
           </div>
@@ -128,7 +131,7 @@ function Home() {
         <div className="wrap who-grid">
           <div className="who-photo" data-reveal>
             <div className="wordmark" aria-hidden="true"><span>CONSISTENCY</span></div>
-            <img src="/portrait.webp" width="900" height="1972" loading="lazy" alt="Dr. Divyang Patel" />
+            <img src={base + 'portrait.webp'} width="900" height="1972" loading="lazy" alt="Dr. Divyang Patel" />
           </div>
           <div data-reveal>
             <h2>Who <mark>I am</mark></h2>
@@ -144,19 +147,19 @@ function Home() {
 }
 
 export default function App() {
-  const page = location.pathname.replace(/\/(index\.html)?$/, '').slice(1)
+  const page = location.pathname.replace(/\/(index\.html)?$/, '').split('/').pop()
   const doc = Object.hasOwn(legal, page) ? legal[page] : null
   return (
     <>
       <header className="site-header dark">
         <div className="wrap">
-          <a href="/" aria-label="Zero To Consistency, home">
+          <a href={base} aria-label="Zero To Consistency, home">
             <picture>
-              <source media="(min-width: 700px)" srcSet="/logo.svg" width="706" height="78" />
-              <img src="/mark.svg" width="72" height="72" alt="" />
+              <source media="(min-width: 700px)" srcSet={base + 'logo.svg'} width="706" height="78" />
+              <img src={base + 'mark.svg'} width="72" height="72" alt="" />
             </picture>
           </a>
-          <a className="btn" href="/#call">Book a call</a>
+          <a className="btn" href={base + '#call'}>Book a call</a>
         </div>
       </header>
       {doc ? <LegalPage doc={doc} /> : <Home />}
@@ -164,13 +167,13 @@ export default function App() {
         <div className="wrap">
           <Disclaimer />
           <nav aria-label="Policies">
-            <a href="/disclaimer">Disclaimer</a>
-            <a href="/privacy">Privacy policy</a>
-            <a href="/terms">Terms</a>
-            <a href="/refunds">Refund policy</a>
+            <a href={base + 'disclaimer'}>Disclaimer</a>
+            <a href={base + 'privacy'}>Privacy policy</a>
+            <a href={base + 'terms'}>Terms</a>
+            <a href={base + 'refunds'}>Refund policy</a>
             <a href={`mailto:${email}`}>{email}</a>
           </nav>
-          <img src="/logo.svg" width="706" height="78" alt="Zero To Consistency" loading="lazy" />
+          <img src={base + 'logo.svg'} width="706" height="78" alt="Zero To Consistency" loading="lazy" />
           <p className="copyright">© 2026 Zero To Consistency</p>
         </div>
       </footer>

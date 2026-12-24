@@ -19,11 +19,16 @@ test('policies keep every clause from the PDFs', () => {
 })
 
 test('ebook download points at a real PDF', () => {
-  assert.equal(readFileSync(`public${content.ebook.url}`).subarray(0, 5).toString(), '%PDF-')
+  assert.equal(readFileSync(`public/${content.ebook.file}`).subarray(0, 5).toString(), '%PDF-')
 })
 
 test('home page makes no banned claims', () => {
   // The owner asked for this one ebook heading by name. Any other use still fails.
   const copy = JSON.stringify(content) + chain + app.replace('What’s <mark>blocking</mark> your consistent profits', '')
   assert.doesNotMatch(copy, /consistent profits?|5000|money.?back|\breturns of\b|nifty|sensex|reliance/i)
+})
+
+test('links follow the hosting folder, so the site works on github.io', () => {
+  const legalPage = readFileSync('src/LegalPage.jsx', 'utf8')
+  assert.doesNotMatch(app + chain + legalPage, /(src|href|srcSet)="\//)
 })

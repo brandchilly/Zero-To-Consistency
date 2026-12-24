@@ -23,7 +23,7 @@ export const principle = [
 ]
 
 export const ebook = {
-  url: '/zero-to-consistency-ebook.pdf',
+  file: 'zero-to-consistency-ebook.pdf',
   details: 'Free PDF · 22 pages · 8.8 MB',
   inside: [
     { title: 'What’s blocking you', text: 'Six core problem areas behind trading inconsistency.' },
