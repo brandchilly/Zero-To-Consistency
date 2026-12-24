@@ -57,7 +57,13 @@ mark { color: inherit; background: linear-gradient(var(--yellow) 0 0) no-repeat 
 .site-header { position: sticky; top: 0; z-index: 10; }
 .site-header .wrap { height: var(--header); display: flex; align-items: center; justify-content: space-between; }
 .site-header img { height: 46px; width: auto; }
-.site-header .btn { min-height: 44px; padding: 8px 18px; font-size: 1rem; }
+.site-header .btn { min-height: 44px; padding: 8px 18px; font-size: 1rem; white-space: nowrap; }
+@media (max-width: 699px) {
+  .site-header .wrap { gap: 16px; }
+  .site-header a:first-child { flex: 0 1 206px; }
+  .site-header img { width: 100%; height: auto; }
+  .site-header .btn { padding-inline: clamp(12px, 4.4vw, 18px); }
+}
 
 /* Cards */
 .cards { display: grid; gap: 16px; }

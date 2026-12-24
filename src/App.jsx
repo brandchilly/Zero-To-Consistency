@@ -156,7 +156,7 @@ export default function App() {
           <a href={base} aria-label="Zero To Consistency, home">
             <picture>
               <source media="(min-width: 700px)" srcSet={base + 'logo.svg'} width="706" height="78" />
-              <img src={base + 'mark.svg'} width="72" height="72" alt="" />
+              <img src={base + 'logo-phone.svg'} width="326" height="68" alt="" />
             </picture>
           </a>
           <a className="btn" href={base + '#call'}>Book a call</a>
